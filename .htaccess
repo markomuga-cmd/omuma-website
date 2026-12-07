@@ -31,9 +31,6 @@ DirectoryIndex index.html
   RewriteRule ^(blog|news|news-and-events|news-events|events|publications|insights|articles)/?$ /news.html [R=301,L]
   RewriteRule ^(home|home-2|index\.php)/?$ / [R=301,L]
 
-  # Short share links for insight articles (used in LinkedIn and social posts)
-  RewriteRule ^induplum/?$ /article-consumer-protection-in-duplum.html [R=301,L]
-
   # Old WordPress dated blog permalinks (/YYYY/MM/..., /YYYY/MM/DD/slug) -> News page
   RewriteRule ^[0-9]{4}/[0-9]{2}(/.*)?$ /news.html [R=301,L]
 </IfModule>
