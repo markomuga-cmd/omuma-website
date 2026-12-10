@@ -715,7 +715,7 @@
       var box=filter.querySelector('.insight-search');
       var more=document.querySelector('.show-older');
       var none=document.querySelector('.no-results');
-      var PAGE=12,limit=PAGE,cur='all',q='';
+      var PAGE=(window.matchMedia&&window.matchMedia('(max-width:640px)').matches)?6:12,limit=PAGE,cur='all',q='';
       var texts=cards.map(function(c){return c.textContent.toLowerCase();});
       function apply(f,immediate){
         cur=f;

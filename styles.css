@@ -437,3 +437,20 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
  .home .insight{padding:22px;}
  .home .insight p:not(.meta){display:none;}
 }
+
+.workrow--light{border-top-color:var(--line);margin-top:56px;}
+.workrow--light .workrow-title{color:var(--navy-ink);}
+.workrow--light .workrow-grid h3{color:var(--navy-ink);}
+.workrow--light .workrow-grid p{color:var(--muted);}
+.cta.section{padding-block:72px;}
+@media (min-width:901px){
+ .clients{grid-template-columns:repeat(3,1fr);gap:28px 44px;}
+ .area-grid{grid-template-columns:repeat(3,1fr);gap:28px 40px;}
+ .band--alt .person .photo,.band--alt .person .mono{width:112px;height:112px;margin-bottom:10px;font-size:2rem;}
+}
+@media (max-width:640px){
+ .insight .thumb{aspect-ratio:21/9;}
+ .cta.section{padding-block:52px;}
+}
+@media (min-width:901px){.band--alt .people{grid-template-columns:repeat(4,1fr);gap:28px;}}
+@media (max-width:640px){.band--alt .person .photo,.band--alt .person .mono{width:92px;height:92px;font-size:1.7rem;margin-bottom:6px;}.band--alt .person p:not(.role){font-size:.9rem;}}
