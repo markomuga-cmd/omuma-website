@@ -477,3 +477,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .article .body .glance td:first-child{font-weight:600;color:var(--navy-ink);}
 .article .body .glance td:last-child{color:var(--muted);font-size:.9rem;}
 }
+
+.article .body .answer{font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.5;color:var(--navy-ink);border-left:3px solid #c8102e;padding-left:16px;margin-top:.9em;text-align:left;hyphens:none;}
+.article .body .casebox{background:#f3f6f9;border-left:3px solid var(--navy);padding:6px 20px 14px;margin-top:1.2em;}
+.article .body .casebox p{font-size:1rem;line-height:1.65;margin-top:.8em;}
