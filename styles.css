@@ -464,3 +464,16 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .topic-links a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;}
 .topic-links a:hover{color:var(--sky);}
 .more-topic{margin:22px 0 0;}
+
+.article .body .toc{font-size:.98rem;line-height:1.7;color:var(--muted);margin-top:1.2em;text-align:left;hyphens:none;}
+.article .body ol{margin:1em 0 0 1.4em;padding:0;}
+.article .body ol li{font-size:1.14rem;line-height:1.7;margin-top:.45em;}
+.article .body .caps td,.article .body .caps th{text-align:left;vertical-align:top;}
+@media (max-width:640px){
+.article .body .glance,.article .body .glance tbody,.article .body .glance tr,.article .body .glance td{display:block;width:100%;}
+.article .body .glance thead{display:none;}
+.article .body .glance tr{padding:.7em 0;border-bottom:1px solid var(--line);}
+.article .body .glance td{padding:.1em 0;border:0;font-size:1rem;}
+.article .body .glance td:first-child{font-weight:600;color:var(--navy-ink);}
+.article .body .glance td:last-child{color:var(--muted);font-size:.9rem;}
+}
