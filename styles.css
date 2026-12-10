@@ -484,3 +484,9 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 
 .topic-guide{margin:0 0 1.4rem;text-align:left;}
 .article .body h3{font-family:var(--display);font-size:1.15rem;color:var(--navy-ink);margin:1.4em 0 .2em;text-align:left;}
+
+.guide-group{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:44px 0 0;padding-bottom:10px;border-bottom:2px solid var(--red);display:inline-block;}
+.guide-group:first-of-type{margin-top:8px;}
+.guide-group+.insight-grid{margin-top:22px;}
+.next-guide{margin-top:34px;padding:18px 22px;background:var(--sky-soft,#eef4f9);border-left:4px solid var(--red);border-radius:0 12px 12px 0;font-size:1rem;}
+.next-guide a{font-weight:600;}
