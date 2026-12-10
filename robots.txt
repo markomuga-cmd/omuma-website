@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /c.php
+Disallow: /stats.php
+Disallow: /_stats/
 
 Sitemap: https://omumagroup.com/sitemap.xml
