@@ -481,3 +481,6 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .article .body .answer{font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.5;color:var(--navy-ink);border-left:3px solid #c8102e;padding-left:16px;margin-top:.9em;text-align:left;hyphens:none;}
 .article .body .casebox{background:#f3f6f9;border-left:3px solid var(--navy);padding:6px 20px 14px;margin-top:1.2em;}
 .article .body .casebox p{font-size:1rem;line-height:1.65;margin-top:.8em;}
+
+.topic-guide{margin:0 0 1.4rem;text-align:left;}
+.article .body h3{font-family:var(--display);font-size:1.15rem;color:var(--navy-ink);margin:1.4em 0 .2em;text-align:left;}
