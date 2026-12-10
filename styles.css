@@ -414,3 +414,9 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .show-older:hover{background:var(--navy);color:#fff;}
 .show-older[hidden]{display:none;}
 .no-results{text-align:center;color:var(--muted);margin-top:36px;}
+
+.home .section{padding-block:68px;}
+.home .hero{padding-block:84px 64px;}
+.sectors--inline{justify-content:center;margin:18px 0 26px;}
+.sectors--inline li{font-size:.85rem;padding:9px 14px;}
+@media (max-width:760px){.home .section{padding-block:52px;}.home .hero{padding-block:56px 44px;}}
