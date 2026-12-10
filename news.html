@@ -355,6 +355,7 @@
         <button class="chip" data-filter="projects">Projects &amp; energy</button>
         <button class="chip" data-filter="insurance">Insurance</button>
         <button class="chip" data-filter="technology">Technology</button>
+        <input class="insight-search" type="search" placeholder="Search insights" aria-label="Search insights">
         <span class="filter-count" aria-live="polite"></span>
       </div>
 
@@ -586,6 +587,8 @@
           </a>
         </div>
       </div>
+      <p class="no-results" hidden>No insights match that search.</p>
+      <button class="show-older" type="button" hidden>Show older insights</button>
     </div>
   </section>
   <section class="section band--navy signup">
@@ -709,24 +712,36 @@
       var cards=[].slice.call(document.querySelectorAll('.archive .insight'));
       var grids=[].slice.call(document.querySelectorAll('.archive .insight-grid'));
       var count=filter.querySelector('.filter-count');
+      var box=filter.querySelector('.insight-search');
+      var more=document.querySelector('.show-older');
+      var none=document.querySelector('.no-results');
+      var PAGE=12,limit=PAGE,cur='all',q='';
+      var texts=cards.map(function(c){return c.textContent.toLowerCase();});
       function apply(f,immediate){
-        var shown=0;
-        cards.forEach(function(c){
-          var ok=(f==='all')||(c.getAttribute('data-cat')===f);
-          c.classList.toggle('is-hidden',!ok);
-          if(ok){shown++;if(immediate)c.classList.add('in');}
+        cur=f;
+        var shown=0,matched=0;
+        cards.forEach(function(c,i){
+          var ok=(f==='all'||c.getAttribute('data-cat')===f)&&(!q||texts[i].indexOf(q)>-1);
+          var vis=false;
+          if(ok){matched++;if(matched<=limit){vis=true;shown++;}}
+          c.classList.toggle('is-hidden',!vis);
+          if(vis&&immediate)c.classList.add('in');
         });
         grids.forEach(function(g){
           var h=g.previousElementSibling;
           if(h&&h.classList.contains('archive-month')) h.classList.toggle('is-hidden',!g.querySelector('.insight:not(.is-hidden)'));
         });
-        if(count)count.textContent=shown+(shown===1?' insight':' insights');
+        if(more)more.hidden=matched<=limit;
+        if(none)none.hidden=matched>0;
+        if(count)count.textContent=(matched>shown?shown+' of '+matched:matched)+(matched===1?' insight':' insights');
       }
+      if(box)box.addEventListener('input',function(){q=box.value.trim().toLowerCase();limit=PAGE;apply(cur,true);});
+      if(more)more.addEventListener('click',function(){limit+=PAGE;apply(cur,true);});
       chips.forEach(function(ch){
         ch.addEventListener('click',function(){
           chips.forEach(function(x){x.classList.remove('is-active');});
           ch.classList.add('is-active');
-          apply(ch.getAttribute('data-filter'),true);
+          limit=PAGE;apply(ch.getAttribute('data-filter'),true);
         });
       });
       apply('all',false);
