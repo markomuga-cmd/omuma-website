@@ -1,7 +1,7 @@
 /* Omuma Advocates LLP — site design system. Premium, restrained: deep navy field, sky and a precise red keyline, Spectral display over Libre Franklin. */
 :root{
   --navy:#054F80; --navy-deep:#06324F; --navy-ink:#071F33;
-  --sky:#34A5DD; --sky-soft:#7cc3e8; --red:#E4151F;
+  --sky:#34A5DD; --sky-soft:#85c8ea; --red:#E4151F;
   --ink:#0f2435; --body:#3b4a59; --muted:#657483;
   --paper:#ffffff; --paper-alt:#f2f6fa; --paper-deep:#e9f1f8; --line:#e3eaf1;
   --on-navy:#e9f1f8; --on-navy-muted:#9ec0da; --navy-line:rgba(255,255,255,.14);
