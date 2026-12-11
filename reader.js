@@ -5,6 +5,18 @@
   if(!body){return;}
   document.documentElement.classList.add('reader-on');
 
+  /* Letterhead for printing */
+  var head=document.createElement('div');
+  head.className='print-head';
+  head.innerHTML='<img src="/assets/logo.png?v=3" alt="Omuma Advocates LLP" width="800" height="181">'+
+    '<p>Sifa Towers, 3rd Floor, Suites 3D &amp; 3E, Ring Road, Kilimani, Nairobi<br>P.O. Box 53390-00200, Nairobi<br>'+
+    '+254 774 999 886 &middot; +254 759 423 834 &middot; +254 725 876 024<br>info@omumagroup.com &middot; omumagroup.com</p>';
+  art.insertBefore(head,art.firstChild);
+  var foot=document.createElement('div');
+  foot.className='print-foot';
+  foot.innerHTML='Omuma Advocates LLP &middot; Sifa Towers, 3rd Floor, Suites 3D &amp; 3E, Ring Road, Kilimani, Nairobi<br>+254 774 999 886 &middot; info@omumagroup.com &middot; omumagroup.com';
+  art.appendChild(foot);
+
   /* Reading progress */
   var bar=document.createElement('div');
   bar.className='read-progress';
