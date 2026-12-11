@@ -22,6 +22,7 @@ DirectoryIndex index.html
 
   # Retired WordPress machinery: tell search engines these are permanently gone
   RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|wp-json|xmlrpc\.php)(/.*)?$ - [G,L]
+  RewriteRule ^tools(/.*)?$ - [G,L]
 
   # Old WordPress URLs -> new pages (anchored, won't touch real .html files)
   RewriteRule ^(about-us|about|about-the-firm|who-we-are)/?$ /about.html [R=301,L]
