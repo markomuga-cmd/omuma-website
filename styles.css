@@ -490,4 +490,3 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .guide-group+.insight-grid{margin-top:22px;}
 .next-guide{margin-top:34px;padding:18px 22px;background:var(--sky-soft,#eef4f9);border-left:4px solid var(--red);border-radius:0 12px 12px 0;font-size:1rem;}
 .next-guide a{font-weight:600;}
-h1,h2,h3{text-wrap:balance;}
