@@ -1,3 +1,5 @@
+/* Frame guard: the host strips X-Frame-Options, so refuse to render inside another site's frame */
+if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}
 (function(){try{
 if(navigator.doNotTrack==='1'||localStorage.getItem('omuma_ignore'))return;
 var h=location.hostname;if(h!=='omumagroup.com'&&h!=='www.omumagroup.com')return;

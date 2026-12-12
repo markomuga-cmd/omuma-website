@@ -39,7 +39,7 @@ DirectoryIndex index.html
 
 # Always serve the current HTML/CSS/JS after a deploy (revalidate, still allows 304s)
 <IfModule mod_headers.c>
-  # Security headers (HSTS is stripped by this host, so it is not set here)
+  # Security headers (this host strips HSTS and these headers from responses, so they have no effect today; kept in case the host changes; a.js carries a frame guard)
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
