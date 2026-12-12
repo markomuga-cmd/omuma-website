@@ -26,5 +26,7 @@ $day = date('Y-m-d');
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $v = substr(hash('sha256', $secret . $day . $ip . $ua), 0, 16);
 $line = json_encode(['t' => date('H:i:s'), 'p' => $p, 'r' => $ref, 'v' => $v, 'd' => $dev], JSON_UNESCAPED_SLASHES) . "\n";
-@file_put_contents($dir . '/' . $day . '.log', $line, FILE_APPEND | LOCK_EX);
+$lf = $dir . '/' . $day . '.log';
+if (is_file($lf) && filesize($lf) > 2097152) { http_response_code(204); exit; }
+@file_put_contents($lf, $line, FILE_APPEND | LOCK_EX);
 http_response_code(204);
