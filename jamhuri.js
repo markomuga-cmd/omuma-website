@@ -7,7 +7,8 @@ var css='.jd-stripe{height:16px;background:linear-gradient(to bottom,#000 0,#000
 '.jd-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}'+
 '.jd-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}'+
 '.jd-x:hover{background:rgba(255,255,255,.16)}.jd-x:focus-visible{outline:3px solid #34A5DD;outline-offset:2px}'+
-'@media print{.jd-stripe,.jd-bar{display:none}}';
+'.jd-mark{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9998;pointer-events:none;background:url(/assets/jamhuri-day.jpg) center/cover no-repeat;opacity:.2}@media(max-aspect-ratio:1/1){.jd-mark{background-size:100% auto;background-position:center}}'+
+'@media print{.jd-stripe,.jd-bar,.jd-mark{display:none}}';
 var st=document.createElement('style');st.id='jd-theme';st.textContent=css;document.head.appendChild(st);
 var stripe=document.createElement('div');stripe.className='jd-stripe';stripe.setAttribute('aria-hidden','true');
 document.body.insertBefore(stripe,document.body.firstChild);
@@ -19,7 +20,8 @@ bar.insertAdjacentHTML('beforeend',FLAG);
 var msg=document.createElement('span');msg.className='jd-msg';msg.textContent='Happy Jamhuri Day from Omuma Advocates LLP. We wish you all a peaceful holiday.';bar.appendChild(msg);
 bar.insertAdjacentHTML('beforeend',FLAG);
 var x=document.createElement('button');x.type='button';x.className='jd-x';x.setAttribute('aria-label','Dismiss greeting');x.innerHTML='&times;';
-x.onclick=function(){bar.remove();try{sessionStorage.setItem('jd_off','1')}catch(e){}};
+x.onclick=function(){bar.remove();var m=document.querySelector('.jd-mark');if(m)m.remove();try{sessionStorage.setItem('jd_off','1')}catch(e){}};
 bar.appendChild(x);
 stripe.after(bar);
+var mark=document.createElement('div');mark.className='jd-mark';mark.setAttribute('aria-hidden','true');document.body.appendChild(mark);
 })();
