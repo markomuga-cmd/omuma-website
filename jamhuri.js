@@ -7,7 +7,7 @@ var css='.jd-stripe{height:16px;background:linear-gradient(to bottom,#000 0,#000
 '.jd-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}'+
 '.jd-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}'+
 '.jd-x:hover{background:rgba(255,255,255,.16)}.jd-x:focus-visible{outline:3px solid #34A5DD;outline-offset:2px}'+
-'body.jd-on{position:relative}.jd-mark{position:absolute;left:0;top:0;right:0;bottom:0;min-height:100vh;z-index:9998;pointer-events:none;background:url(/assets/jamhuri-day.jpg) top center/100% auto repeat-y;opacity:.18}'+
+'body.jd-on{position:relative}.jd-mark{position:absolute;left:0;top:0;right:0;bottom:0;min-height:100vh;z-index:9998;pointer-events:none;background:url(/assets/jamhuri-day.jpg) center/100% 100% no-repeat;opacity:.18}'+
 '@media print{.jd-stripe,.jd-bar,.jd-mark{display:none}}';
 var st=document.createElement('style');st.id='jd-theme';st.textContent=css;document.head.appendChild(st);
 var stripe=document.createElement('div');stripe.className='jd-stripe';stripe.setAttribute('aria-hidden','true');
