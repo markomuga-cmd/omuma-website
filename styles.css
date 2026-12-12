@@ -213,6 +213,9 @@ a:focus-visible,.btn:focus-visible,.hamburger:focus-visible,input:focus-visible{
 .contact-block h3{font-size:.78rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--navy);margin-bottom:16px;font-family:var(--sans);}
 .contact-block p{font-size:1.1rem;color:var(--ink);line-height:1.85;}
 .contact-block a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line);}
+.contact-block a.btn{border-bottom:2px solid transparent;}
+.contact-block a.btn--primary{color:#fff;}
+.contact-block a.btn--primary:hover{background:var(--navy-deep);color:#fff;}
 .mapbox{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px;}
 .mapbox img{width:100%;height:auto;}
 
