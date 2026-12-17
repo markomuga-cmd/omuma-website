@@ -584,3 +584,6 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 .hero--photo .hero-proof{background:rgba(5,79,128,.9);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
 @media (max-width:900px){.hero--photo{background:linear-gradient(180deg,rgba(4,30,50,.9) 0%,rgba(4,30,50,.85) 100%),var(--hero-photo) center/cover no-repeat;}}
 @media (max-width:900px){.nav-list a:not(.nav-cta){display:block;}.nav-list a.nav-search-link{display:flex;}}
+
+/* WebP images: the <picture> wrapper must not change layout */
+picture{display:contents;}
