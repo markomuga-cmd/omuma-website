@@ -587,3 +587,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 1p
 
 /* WebP images: the <picture> wrapper must not change layout */
 picture{display:contents;}
+.practice-cta{margin:2.2em 0 1.6em;padding:1.4em 1.6em;border-left:4px solid var(--red,#E4151F);background:#f3f6f9}
+.practice-cta h2{margin:0 0 .4em}
+.practice-cta p{margin:.5em 0;text-align:left}
+.area h3 a{color:inherit;text-decoration:none;border-bottom:2px solid var(--red)}.area h3 a:hover{color:var(--red)}
