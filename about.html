@@ -225,6 +225,8 @@
  <div class="sl"><picture><source srcset="assets/office-library-meeting-room.webp?v=2" type="image/webp"><img src="assets/office-library-meeting-room.jpg?v=2" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
  <div class="sl"><picture><source srcset="assets/office-waiting-area.webp?v=2" type="image/webp"><img src="assets/office-waiting-area.jpg?v=2" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
  <div class="sl"><picture><source srcset="assets/office-reception-corridor.webp" type="image/webp"><img src="assets/office-reception-corridor.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async" style="object-position:50% 62%"></picture></div>
+ <div class="sl"><div class="sl-bg" style="background-image:url('assets/office-entrance.jpg')"></div><picture><source srcset="assets/office-entrance.webp" type="image/webp"><img class="p" style="--ar:1200/1703" src="assets/office-entrance.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><div class="sl-bg" style="background-image:url('assets/office-hallway.jpg')"></div><picture><source srcset="assets/office-hallway.webp" type="image/webp"><img class="p" style="--ar:1200/1714" src="assets/office-hallway.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
  <div class="sl sl-end"><h2>Come and see us.</h2><p>Sifa Towers, 3rd Floor, Suites 3D and 3E, Ring Road, Kilimani, Nairobi.</p><a class="btn" href="contact.html">Talk to us</a></div>
  <div class="show-grain"></div>
  <div class="show-dots"></div>
@@ -232,7 +234,7 @@
 <script>
 {
 const sh=document.querySelector('.show'),sl=[...sh.querySelectorAll('.sl')],mono=sh.querySelector('.sl-mono'),word=sh.querySelector('.sl-word'),dots=sh.querySelector('.show-dots');
-const DUR=[6200,5200,5200,5200,5200,5200,5000],ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const DUR=[6200,5200,5200,5200,5200,5200,5200,5200,5000],ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1));b.innerHTML='<i></i>';b.onclick=()=>go(k);dots.appendChild(b)});
 const bt=[...dots.children];
