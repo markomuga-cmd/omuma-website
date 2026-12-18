@@ -146,28 +146,29 @@
 </script>
 <script defer src="/a.js"></script>
 <style id="threshold-css">
-.th{position:relative;height:420vh;background:#04141F}
-.th-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#04141F}
-.th-photo{position:absolute;inset:0;background:url('assets/office-corridor-glass.jpg') center 58%/cover;-webkit-mask-image:url('assets/monogram-white.png');mask-image:url('assets/monogram-white.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:38vmin auto;mask-size:38vmin auto;will-change:mask-size,transform}
-.th-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(52,165,221,.18),transparent 60%)}
-.th-word{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:#fff;font-family:var(--display,serif);font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:.02em;opacity:1;transition:opacity .4s}
-.th-word small{display:block;font-family:var(--sans,sans-serif);font-size:.8rem;color:#9ed0ee;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6em}
-.th-grain,.gal-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.gal{position:relative;height:520vh;background:#04141F}
-.gal-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-.gal-track{display:flex;gap:4vw;padding:0 12vw;will-change:transform}
-.gal-card{position:relative;flex:none;width:min(62vw,980px);height:76vh;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.gal-card.tall{width:min(34vw,520px)}
-.gal-img{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform,filter}
-.gal-tint{position:absolute;inset:0;background:#054F80;mix-blend-mode:color;will-change:opacity}
-.gal-end{flex:none;width:min(46vw,640px);height:76vh;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:0 2vw}
-.gal-end h2{color:#fff;font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;margin:0 0 .5em}
-.gal-end p{color:rgba(255,255,255,.8);text-align:left;margin:0 0 1.6em;font-size:1.05rem}
-.gal-end .btn{align-self:flex-start;background:#fff;color:#04141F}
-.gal-bar{position:absolute;left:12vw;right:12vw;bottom:5vh;height:2px;background:rgba(255,255,255,.15)}
-.gal-bar i{display:block;height:100%;width:0;background:#E4151F}
-@media(max-width:760px){.gal-card{width:84vw;height:62vh}.gal-card.tall{width:64vw}.gal-end{width:84vw}.gal-track{padding:0 8vw}}
-@media(prefers-reduced-motion:reduce){.th{height:auto}.th-stage{position:relative}.th-photo{-webkit-mask:none;mask:none}.gal{height:auto}.gal-stage{position:relative;overflow-x:auto}}
+.show{position:relative;height:88vh;min-height:520px;max-height:960px;overflow:hidden;background:#04141F}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.sl.on{opacity:1;pointer-events:auto}
+.sl-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(.8)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.sl img.p{left:50%;right:auto;width:auto;max-width:none;height:100%;aspect-ratio:var(--ar);transform:translateX(-50%) scale(1.06);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.sl.on img{transition:transform 7s cubic-bezier(.2,.6,.2,1);transform:scale(1)}
+.sl.on img.p{transform:translateX(-50%) scale(1)}
+.sl-mono{position:absolute;inset:0;background:url('assets/office-corridor-glass.jpg') center 58%/cover;-webkit-mask:url('assets/monogram-white.png') center/34vmin auto no-repeat;mask:url('assets/monogram-white.png') center/34vmin auto no-repeat;will-change:mask-size,transform}
+.sl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(52,165,221,.18),transparent 60%)}
+.sl-word{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#fff;font-family:var(--display,serif);font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:.02em;transition:opacity .8s}
+.sl-word small{display:block;font-family:var(--sans,sans-serif);font-size:.8rem;color:#9ed0ee;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6em}
+.sl-end{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:0 6vw;background:radial-gradient(ellipse at center,#0a2d47,#04141F 70%)}
+.sl-end h2{color:#fff;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;margin:0 0 .5em}
+.sl-end p{color:rgba(255,255,255,.8);margin:0 0 1.6em;font-size:1.05rem;max-width:34em}
+.sl-end .btn{background:#fff;color:#04141F}
+.show-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.show-dots{position:absolute;left:0;right:0;bottom:3.2%;display:flex;justify-content:center;gap:8px;z-index:3}
+.show-dots button{width:26px;height:3px;padding:0;border:0;background:rgba(255,255,255,.25);cursor:pointer;position:relative;overflow:hidden}
+.show-dots button i{position:absolute;inset:0;background:#E4151F;transform:scaleX(0);transform-origin:left}
+.show-dots button.done i{transform:scaleX(1)}
+@media(max-aspect-ratio:1/1){.sl img.p{left:0;width:100%;transform:scale(1.12)}.sl.on img.p{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sl,.sl img{transition:none!important}.sl-mono{-webkit-mask:none;mask:none}}
 </style>
 </head>
 <body>
@@ -215,52 +216,40 @@
       </div>
     </div>
   </section>
-<section class="th" aria-label="Omuma Advocates office">
- <div class="th-stage">
-  <div class="th-photo" role="img" aria-label="Omuma Advocates office"></div>
-  <div class="th-glow"></div><div class="th-grain"></div>
-  <div class="th-word"><small>Omuma Advocates LLP</small>Sifa Towers, Ring Road, Kilimani</div>
- </div>
-</section>
-<section class="gal" aria-label="Omuma Advocates office photographs">
- <div class="gal-stage">
-  <div class="gal-track">
-   <div class="gal-card"><div class="gal-img" style="background-image:url('assets/office-reception-wide.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-card tall"><div class="gal-img" style="background-image:url('assets/office-boardroom.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-card"><div class="gal-img" style="background-image:url('assets/office-library-meeting-room.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-card tall"><div class="gal-img" style="background-image:url('assets/office-corridor-door.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-card"><div class="gal-img" style="background-image:url('assets/office-waiting-area.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-card tall"><div class="gal-img" style="background-image:url('assets/office-corridor-long.jpg')"></div><div class="gal-tint"></div></div>
-   <div class="gal-end"><h2>Come and see us.</h2><p>Sifa Towers, 3rd Floor, Suites 3D and 3E, Ring Road, Kilimani, Nairobi.</p><a class="btn" href="contact.html">Talk to us</a></div>
-  </div>
-  <div class="gal-grain"></div>
-  <div class="gal-bar"><i></i></div>
- </div>
+<section class="show" aria-label="Omuma Advocates office photographs" aria-roledescription="carousel">
+ <div class="sl sl-0 on"><div class="sl-mono" role="img" aria-label="Omuma Advocates office"></div><div class="sl-glow"></div><div class="sl-word"><small>Omuma Advocates LLP</small>Sifa Towers, Ring Road, Kilimani</div></div>
+ <div class="sl"><picture><source srcset="assets/office-reception-wide.webp" type="image/webp"><img src="assets/office-reception-wide.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><div class="sl-bg" style="background-image:url('assets/office-boardroom.jpg')"></div><picture><source srcset="assets/office-boardroom.webp" type="image/webp"><img class="p" style="--ar:720/1050" src="assets/office-boardroom.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><picture><source srcset="assets/office-library-meeting-room.webp" type="image/webp"><img src="assets/office-library-meeting-room.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><div class="sl-bg" style="background-image:url('assets/office-corridor-door.jpg')"></div><picture><source srcset="assets/office-corridor-door.webp" type="image/webp"><img class="p" style="--ar:720/1130" src="assets/office-corridor-door.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><picture><source srcset="assets/office-waiting-area.webp" type="image/webp"><img src="assets/office-waiting-area.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl"><div class="sl-bg" style="background-image:url('assets/office-corridor-long.jpg')"></div><picture><source srcset="assets/office-corridor-long.webp" type="image/webp"><img class="p" style="--ar:720/1280" src="assets/office-corridor-long.jpg" alt="Omuma Advocates office" loading="lazy" decoding="async"></picture></div>
+ <div class="sl sl-end"><h2>Come and see us.</h2><p>Sifa Towers, 3rd Floor, Suites 3D and 3E, Ring Road, Kilimani, Nairobi.</p><a class="btn" href="contact.html">Talk to us</a></div>
+ <div class="show-grain"></div>
+ <div class="show-dots"></div>
 </section>
 <script>
 {
-const th=document.querySelector('.th'),ph=th.querySelector('.th-photo'),wd=th.querySelector('.th-word');
-const gal=document.querySelector('.gal'),tr=gal.querySelector('.gal-track'),cards=[...gal.querySelectorAll('.gal-card')],bar=gal.querySelector('.gal-bar i');
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-function run(){
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const H=innerHeight;
- let p=clamp(-th.getBoundingClientRect().top/(th.offsetHeight-H),0,1);
- const e=ease(clamp(p/0.8,0,1));
- const vmin=Math.min(innerWidth,H)/100;
- const size=38*vmin*Math.pow(260,e);
- ph.style.webkitMaskSize=ph.style.maskSize=size+'px auto';
- ph.style.transform='scale('+(1.25-0.25*e+0.12*clamp((p-0.8)/0.2,0,1))+')';
- wd.style.opacity=1-clamp(p/0.25,0,1);
- let q=clamp(-gal.getBoundingClientRect().top/(gal.offsetHeight-H),0,1);
- const max=tr.scrollWidth-innerWidth;
- tr.style.transform='translateX('+(-max*q)+'px)';bar.style.width=(q*100)+'%';
- const cx=innerWidth/2;
- cards.forEach(c=>{const r=c.getBoundingClientRect(),d=clamp(Math.abs(r.left+r.width/2-cx)/(innerWidth*0.6),0,1);
-  c.querySelector('.gal-tint').style.opacity=0.85*d;
-  c.querySelector('.gal-img').style.transform='scale('+(1+0.08*d)+') translateX('+((r.left+r.width/2-cx)*-0.04)+'px)';});
-}
-addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();
+const sh=document.querySelector('.show'),sl=[...sh.querySelectorAll('.sl')],mono=sh.querySelector('.sl-mono'),word=sh.querySelector('.sl-word'),dots=sh.querySelector('.show-dots');
+const DUR=[6200,5200,5200,5200,5200,5200,5200,5000],ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1));b.innerHTML='<i></i>';b.onclick=()=>go(k);dots.appendChild(b)});
+const bt=[...dots.children];
+let i=0,t0=0,seen=false,raf=0,paused=false;
+function go(k){sl[i].classList.remove('on');i=(k+sl.length)%sl.length;sl[i].classList.add('on');t0=performance.now();
+ bt.forEach((b,j)=>{b.classList.toggle('done',j<i);b.firstChild.style.transform=j<i?'scaleX(1)':'scaleX(0)'});
+ if(i===0){mono.style.webkitMaskSize=mono.style.maskSize='34vmin auto';word.style.opacity=1}}
+function tick(now){raf=requestAnimationFrame(tick);if(paused)return;
+ const d=now-t0,p=Math.min(d/DUR[i],1);bt[i].firstChild.style.transform='scaleX('+p+')';
+ if(i===0&&!rm){const vmin=Math.min(sh.clientWidth,sh.clientHeight)/100,e=ease(Math.min(Math.max((d-700)/4200,0),1));
+  mono.style.webkitMaskSize=mono.style.maskSize=(34*vmin*Math.pow(260,e))+'px auto';
+  mono.style.transform='scale('+(1.2-0.2*e)+')';word.style.opacity=1-Math.min(d/1600,1)*(d>1000?1:0)}
+ if(d>=DUR[i])go(i+1)}
+function start(){if(raf)return;paused=false;t0=performance.now();go(0);raf=requestAnimationFrame(tick)}
+let held=0;function pause(v){if(v===paused)return;if(v){held=performance.now()-t0}else{t0=performance.now()-held}paused=v}
+let vis=false;
+if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!seen){seen=true;start()}else pause(!vis||document.hidden)}),{threshold:.35}).observe(sh)}else start();
+document.addEventListener('visibilitychange',()=>pause(document.hidden||!vis));
 }
 </script>
 
