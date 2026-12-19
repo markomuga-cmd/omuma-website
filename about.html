@@ -148,12 +148,12 @@
 <style id="threshold-css">
 .show-wrap{background:#04141F;padding:0}
 .show{position:relative;width:100%;margin:0;aspect-ratio:2.4/1;max-height:66vh;min-height:300px;overflow:hidden;background:#04141F}
-.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .sl.on{opacity:1;pointer-events:auto}
 .sl-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(.8)}
 .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
 .sl img.p{left:50%;right:auto;width:auto;max-width:none;height:100%;aspect-ratio:var(--ar);transform:translateX(-50%) scale(1.06);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
-.sl.on img{transition:transform 7s cubic-bezier(.2,.6,.2,1);transform:scale(1)}
+.sl.on img{transition:transform 4.5s cubic-bezier(.2,.6,.2,1);transform:scale(1)}
 .sl.on img.p{transform:translateX(-50%) scale(1)}
 .sl-mono{position:absolute;inset:0;background:url('assets/office-reception-wide.jpg?v=3') center 50%/cover;-webkit-mask:url('assets/monogram-white.png') center/22% auto no-repeat;mask:url('assets/monogram-white.png') center/22% auto no-repeat;will-change:mask-size,transform}
 .sl-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(52,165,221,.18),transparent 60%)}
@@ -233,7 +233,7 @@
 <script>
 {
 const sh=document.querySelector('.show'),sl=[...sh.querySelectorAll('.sl')],mono=sh.querySelector('.sl-mono'),word=sh.querySelector('.sl-word'),dots=sh.querySelector('.show-dots');
-const DUR=[6200,5200,5200,5200,5200,5200,5200,5000],ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const DUR=[5200,3500,3500,3500,3500,3500,3500,4000],ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1));b.innerHTML='<i></i>';b.onclick=()=>go(k);dots.appendChild(b)});
 const bt=[...dots.children];
@@ -243,7 +243,7 @@ function go(k){sl[i].classList.remove('on');i=(k+sl.length)%sl.length;sl[i].clas
  if(i===0){mono.style.webkitMaskSize=mono.style.maskSize=(0.42*Math.min(sh.clientWidth,sh.clientHeight))+'px auto';word.style.opacity=1}}
 function tick(now){raf=requestAnimationFrame(tick);if(paused)return;
  const d=now-t0,p=Math.min(d/DUR[i],1);bt[i].firstChild.style.transform='scaleX('+p+')';
- if(i===0&&!rm){const vmin=Math.min(sh.clientWidth,sh.clientHeight)/100*1.24,e=ease(Math.min(Math.max((d-700)/4200,0),1));
+ if(i===0&&!rm){const vmin=Math.min(sh.clientWidth,sh.clientHeight)/100*1.24,e=ease(Math.min(Math.max((d-500)/3600,0),1));
   mono.style.webkitMaskSize=mono.style.maskSize=(34*vmin*Math.pow(260,e))+'px auto';
   mono.style.transform='scale('+(1.2-0.2*e)+')';word.style.opacity=1-Math.min(d/1600,1)*(d>1000?1:0)}
  if(d>=DUR[i])go(i+1)}
