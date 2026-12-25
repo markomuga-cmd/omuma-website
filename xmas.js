@@ -8,6 +8,7 @@ var css='.xm-bar{position:relative;background:#054F80;color:#fff;text-align:cent
 '.xm-x:hover{background:rgba(255,255,255,.16)}.xm-x:focus-visible,.xm-bar .xm-stop:focus-visible{outline:3px solid #34A5DD;outline-offset:2px}'+
 '.xm-tree{display:inline-flex;align-items:center;line-height:0;margin-left:4px}.xm-tree img{height:56px;width:auto}'+
 '@media (max-width:600px){.xm-tree img{height:44px}}'+
+'.site-header .brand img.xm-logo{height:64px;width:auto}@media (max-width:600px){.site-header .brand img.xm-logo{height:50px}}'+
 '#xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}'+
 '@media (max-width:600px){.xm-bar{font-size:.85rem;padding:8px 46px 8px 12px}.xm-bar .xm-star{display:none}}'+
 '@media print{.xm-bar,#xm-snow,.xm-tree{display:none}}';
@@ -39,6 +40,8 @@ function startSnow(){
 }
 
 var brand=document.querySelector('.site-header .brand');
+var blogo=brand&&brand.querySelector('img');
+if(blogo&&blogo.src.indexOf('logo-christmas')<0){blogo.src='/assets/logo-christmas.webp?v=1';blogo.width=731;blogo.height=200;blogo.classList.add('xm-logo');}
 if(brand&&!brand.querySelector('.xm-tree')){var tr=document.createElement('span');tr.className='xm-tree';tr.setAttribute('aria-hidden','true');var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;tr.innerHTML='<img src="/assets/'+(still?'xmas-tree.png':'xmas-tree.webp')+'?v=1" width="72" height="112" alt="" decoding="async">';brand.appendChild(tr);}
 
 if(!get('xm_off')){
