@@ -1,4 +1,4 @@
-/* Christmas theme. Loaded by a.js from 24 December 2026 to 1 January 2027 (Nairobi time) only; inert on every other day. */
+/* Christmas theme. Loaded by a.js from 24 December 2026 to 31 December 2026 (Nairobi time) only; inert on every other day. */
 (function(){
 if(document.getElementById('xm-theme'))return;
 var css='.xm-bar{position:relative;background:#054F80;color:#fff;text-align:center;font-family:var(--sans,sans-serif);font-weight:700;font-size:.95rem;line-height:1.4;padding:10px 52px 10px 16px;border-bottom:4px solid #E4151F}'+
