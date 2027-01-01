@@ -15,7 +15,7 @@ var css='.ny-bar{position:relative;background:'+NAVY+';color:#fff;text-align:cen
 '.ny-year{position:relative;display:inline-flex;align-items:center;margin-left:10px;padding:3px 10px 4px;border:1.5px solid '+GOLD+';border-radius:999px;font-family:var(--serif,Georgia,serif);font-weight:600;font-size:1.05rem;letter-spacing:.06em;line-height:1;color:'+GOLD+';background:linear-gradient(110deg,#b8862a 0%,#f3d27a 30%,#b8862a 50%,#f3d27a 70%,#b8862a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nyShine 4.5s linear infinite,nyPulse 3s ease-out infinite}'+
 '@keyframes nyShine{0%{background-position:100% 0}100%{background-position:-150% 0}}'+
 '@keyframes nyPulse{0%{box-shadow:0 0 0 0 rgba(212,166,58,.45)}70%{box-shadow:0 0 0 10px rgba(212,166,58,0)}100%{box-shadow:0 0 0 0 rgba(212,166,58,0)}}'+
-'.site-header .brand img.ny-logo{height:78px;width:auto;margin:2px 0;filter:drop-shadow(0 2px 6px rgba(184,134,42,.25))}@media (max-width:600px){.site-header .brand img.ny-logo{height:60px;margin:2px 0}}'+
+'.site-header .brand img.ny-logo{height:76px;width:auto;margin:0;filter:drop-shadow(0 2px 6px rgba(184,134,42,.22))}.site-header .brand img.ny-logo~.ny-year{display:none}@media (max-width:1240px){.site-header .brand img.ny-logo{height:60px}}@media (max-width:600px){.site-header .brand img.ny-logo{height:50px}}'+
 '@media (max-width:600px){.ny-year{font-size:.9rem;padding:2px 8px 3px;margin-left:6px}}'+
 '#ny-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}'+
 '.ny-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font-family:var(--sans,sans-serif);font-size:.8rem;letter-spacing:.02em;color:rgba(243,210,122,.95);background:rgba(4,30,52,.6);border:1px solid rgba(212,166,58,.45);border-radius:999px;padding:6px 14px;pointer-events:none;opacity:0;transition:opacity .8s;white-space:nowrap}'+
@@ -162,7 +162,7 @@ function badge(){
   var brand=document.querySelector('.site-header .brand');
   if(!brand||brand.querySelector('.ny-year'))return;
   var blogo=brand.querySelector('img');
-  if(blogo&&blogo.src.indexOf('logo-newyear')<0){blogo.src='/assets/logo-newyear.webp?v=1';blogo.width=319;blogo.height=260;blogo.classList.add('ny-logo');}
+  if(blogo&&blogo.src.indexOf('logo-newyear')<0){blogo.src='/assets/logo-newyear.webp?v=2';blogo.width=847;blogo.height=220;blogo.classList.add('ny-logo');}
   var s=document.createElement('span');s.className='ny-year';s.textContent='2027';s.setAttribute('aria-hidden','true');
   brand.appendChild(s);
 }
